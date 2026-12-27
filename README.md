@@ -1,42 +1,39 @@
 # Life Grid guide
 
-The settings guide for **Life Grid**, a Garmin watch face. It is one web page, hosted with GitHub Pages:
+How to set up **Life Grid**, a watch face for Garmin watches.
 
-**https://p-whao.github.io/garmin-life-grid-watch-face-guide/**
+## See the guide
 
-It has a live date format tester, all the date and time codes, and help with free text, the second time zone, the outer ring, layout and colours.
+Open this link on your phone or computer:
 
-The watch face itself is in a separate project: `garmin-life-grid-watch-face`.
+### **https://p-whao.github.io/garmin-life-grid-watch-face-guide/**
 
-## Files
+There is nothing to install and no sign-in.
 
-| File | Purpose |
+## What you can find there
+
+Use the menu at the top of the page to jump to a section.
+
+| Section | What it helps with |
 |---|---|
-| `index.html` | The whole page: text, styles and the format tester |
-| `images/` | Watch face picture, tab icon and link preview |
-| `fonts/` | Heading font and its licence |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| [Date codes](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#date) | Make your own date and time format, and try it on the page first |
+| [Free text](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#text) | Show your own words on the watch face |
+| [Time zones](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#zone) | Choose a second city |
+| [Outer ring](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#ring) | Change the scale, ring line and arrow |
+| [Layout](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#layout) | Choose what each position shows |
+| [Colours](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#colours) | Change colours or use your own hex code |
+| [Help](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#help) | Answers to common questions |
 
-## Change the page
+## Try a date format
 
-1. Edit `index.html`.
-2. Open it in a browser to check it. The headings may use a different font until the page is online.
-3. Commit and push to GitHub. The live page updates after a minute or two.
+1. Open [Date codes](https://p-whao.github.io/garmin-life-grid-watch-face-guide/#date).
+2. Type a format, such as `%D %d/%m`, or tap one of the examples.
+3. When you like the result, type the same format in Life Grid's settings in the Connect IQ app, under **Date and time > Custom date codes**. Set **Date format** to **Custom codes**.
 
-When the watch face changes, update the page too:
+## If the link doesn't open
 
-| Change in the watch face | Update in `index.html` |
-|---|---|
-| Date codes (`source/DateCodes.mc`) | The code tables and `formatDate()` |
-| Cities (`source/Zones.mc`) | The city list and the number of cities |
-| Fields, colours or ring options | The matching section |
+Click the green **Code** button on this page, choose **Download ZIP**, extract it and open `index.html` in your browser.
 
-## Turn on GitHub Pages (once)
+---
 
-In the GitHub repository, open **Settings > Pages**. Under **Source** choose **Deploy from a branch**, then your main branch and **/ (root)**, and click **Save**. `index.html` must be at the top level of the repository.
-
-## Licence and trademarks
-
-The headings use the Saira font, under the [SIL Open Font License](fonts/OFL.txt). Keep that file with the font.
-
-Life Grid is an independent watch face and is not made by or connected with Garmin.
+Life Grid is an independent watch face and is not made by or connected with Garmin. The guide's headings use the Saira font, under the [SIL Open Font License](fonts/OFL.txt).
