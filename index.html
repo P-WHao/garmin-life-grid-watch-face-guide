@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Grid guide</title>
+<meta name="description" content="Settings guide for the Life Grid watch face: custom date and time codes, free text, second time zone, outer ring and colours.">
+<meta property="og:title" content="Life Grid guide">
+<meta property="og:description" content="Custom date and time codes, free text, second time zone, outer ring and colours.">
+<meta property="og:image" content="images/preview.png">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="images/cover.png">
+<style>
+@font-face{font-family:"Saira SemiCondensed";src:url(fonts/SairaSemiCondensed-Bold.ttf);font-weight:700;font-display:swap}
+:root{--bg:#0c0d0f;--panel:#16181b;--line:#33373d;--text:#f2f3f5;--soft:#b3b9c1;--accent:#ff5a1f;--link:#ff8a5c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Saira SemiCondensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.5rem,8vw,4.25rem);margin:0 0 .75rem}
+h2{font-size:1.9rem;margin:0 0 .75rem}
+h3{font-size:1.25rem;margin:2rem 0 .5rem}
+p{max-width:42rem;margin:0 0 1rem}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:1.5rem;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--soft);text-decoration:none;padding:.85rem 0;font-size:.975rem}
+nav a:hover{color:var(--text)}
+header .wrap{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;padding-top:3.5rem;padding-bottom:3.5rem}
+header p{font-size:1.2rem;color:var(--soft)}
+header img{width:min(20rem,70vw);height:auto;border-radius:50%;display:block}
+section{border-top:1px solid var(--line);padding:3rem 0}
+.face{font-family:"Saira SemiCondensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.01em}
+code{font:600 .95em ui-monospace,Consolas,monospace;color:#ffb294}
+.scroll{overflow-x:auto;margin:0 0 1rem}
+table{border-collapse:collapse;width:100%;max-width:48rem}
+th,td{text-align:left;padding:.55rem 1rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:.95rem}
+td.face{white-space:nowrap}
+#tester{background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:1.5rem;margin:1.5rem 0 2rem}
+.fields{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
+label{display:block;font-size:.95rem;color:var(--soft);margin-bottom:.3rem}
+input[type=text],input[type=datetime-local]{width:100%;font:1.1rem ui-monospace,Consolas,monospace;color:var(--text);background:#000;border:1px solid #6b727c;border-radius:.4rem;padding:.65rem .75rem}
+#out{display:block;background:#000;border-radius:.4rem;margin:1rem 0 .5rem;padding:1.25rem 1rem;min-height:5.2rem;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.1;overflow-wrap:anywhere;text-align:center}
+.check{display:flex;gap:.5rem;align-items:center;margin:.9rem 0 0;color:var(--text)}
+.check input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+#note{color:var(--soft);font-size:.95rem;margin:0;min-height:1.6em}
+.tries{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.6rem;margin-top:1rem}
+.try{display:flex;flex-direction:column;gap:.15rem;text-align:left;background:none;border:1px solid var(--line);border-radius:.4rem;color:var(--text);padding:.65rem .8rem;font-size:1rem;cursor:pointer}
+.try:hover{border-color:var(--accent)}
+ol,ul{padding-left:1.3rem;max-width:42rem;margin:0 0 1rem}
+li{margin:.3rem 0}
+.cities{columns:14rem;max-width:none;list-style:none;padding:0}
+.cities li{break-inside:avoid}
+.rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1.5rem;margin:1.25rem 0 1.5rem;padding:0;list-style:none;max-width:none}
+.rings li{text-align:center;margin:0}
+.rings svg{width:100%;height:auto;display:block;margin-bottom:.5rem}
+summary{cursor:pointer;padding:.8rem 0;font-weight:600}
+details{border-bottom:1px solid var(--line);max-width:48rem}
+footer{border-top:1px solid var(--line);color:var(--soft);padding:2rem 0 3rem;font-size:.95rem}
+@media(max-width:44rem){header .wrap{grid-template-columns:1fr;gap:2rem;padding-top:2.25rem;padding-bottom:2.25rem}.fields{grid-template-columns:1fr}section{padding:2.25rem 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><a href="#date">Date codes</a><a href="#text">Free text</a><a href="#zone">Time zones</a><a href="#ring">Outer ring</a><a href="#layout">Layout</a><a href="#colours">Colours</a><a href="#help">Help</a></div></nav>
+<header><div class="wrap">
+<div><h1>Life Grid guide</h1><p>Set up the watch face your way: write your own date format, show your own words, follow a second city and change the outer ring.</p></div>
+<img src="images/face.png" width="390" height="390" alt="Life Grid watch face showing the time 11:58 with battery, temperature, steps, date, heart rate, sunrise and sunset around it">
+</div></header>
+<main>
+<section id="open"><div class="wrap">
+<h2>Open the settings</h2>
+<ul><li><strong>On your phone:</strong> Connect IQ app, your device, Watch Faces, Life Grid, Settings.</li><li><strong>On your watch:</strong> open the watch face menu, select Life Grid, then its customise option.</li></ul>
+<p>You can change almost everything in both places. Date codes, free text and hex colour codes can only be typed on the phone. Menu names can differ slightly between versions.</p>
+</div></section>
+<section id="date"><div class="wrap">
+<h2>Custom date and time format</h2>
+<ol><li>In <strong>Date and time</strong>, set <strong>Date format</strong> to <strong>Custom codes</strong>.</li><li>Type your format in <strong>Custom date codes</strong>. Each code is replaced by its value.</li><li>Save. Every position set to <strong>Date</strong> uses your format, and so does the always-on screen.</li></ol>
+<div id="tester">
+<div class="fields"><div><label for="fmt">Your format (up to 30 characters)</label><input type="text" id="fmt" maxlength="30" value="%D %d/%m" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div><label for="when">Date and time to test</label><input type="datetime-local" id="when" value="2026-03-09T17:05"></div></div>
+<label class="check"><input type="checkbox" id="h24" checked> My watch uses 24-hour time</label>
+<output id="out" class="face" for="fmt when h24"></output>
+<p id="note" aria-live="polite"></p>
+<div class="tries" aria-label="Examples to try"><button type="button" class="try"><code>%D %j</code><span class="face"></span></button><button type="button" class="try"><code>%D %d/%m</code><span class="face"></span></button><button type="button" class="try"><code>%l %j %F</code><span class="face"></span></button><button type="button" class="try"><code>%d/%m/%y</code><span class="face"></span></button><button type="button" class="try"><code>%Y-%m-%d</code><span class="face"></span></button><button type="button" class="try"><code>Week %W</code><span class="face"></span></button><button type="button" class="try"><code>%D %H:%i</code><span class="face"></span></button><button type="button" class="try"><code>%D %t</code><span class="face"></span></button></div>
+</div>
+<h3>Date codes</h3><p>The examples use Monday 9 March 2026, with Monday as the first day of the week.</p><div class="scroll"><table><thead><tr><th>Code</th><th>Shows</th><th>Example</th></tr></thead><tbody><tr><td><code>%d</code></td><td>Day of the month, with leading zero</td><td class="face">09</td></tr><tr><td><code>%j</code></td><td>Day of the month</td><td class="face">9</td></tr><tr><td><code>%D</code></td><td>Day of the week, 3 letters</td><td class="face">MON</td></tr><tr><td><code>%E</code></td><td>Day of the week, 2 letters</td><td class="face">MO</td></tr><tr><td><code>%l</code></td><td>Day of the week, full name (small L)</td><td class="face">MONDAY</td></tr><tr><td><code>%w</code></td><td>Day number in the week, counted from your first day of the week</td><td class="face">1</td></tr><tr><td><code>%m</code></td><td>Month, with leading zero</td><td class="face">03</td></tr><tr><td><code>%n</code></td><td>Month</td><td class="face">3</td></tr><tr><td><code>%M</code></td><td>Month, 3 letters</td><td class="face">MAR</td></tr><tr><td><code>%F</code></td><td>Month, full name</td><td class="face">MARCH</td></tr><tr><td><code>%y</code></td><td>Year, 2 digits</td><td class="face">26</td></tr><tr><td><code>%Y</code></td><td>Year, 4 digits</td><td class="face">2026</td></tr><tr><td><code>%z</code></td><td>Day of the year, 1 January is 1</td><td class="face">68</td></tr><tr><td><code>%W</code></td><td>Week number (ISO 8601)</td><td class="face">11</td></tr><tr><td><code>%V</code></td><td>Week number (calendar week, the week of 1 January is week 1)</td><td class="face">11</td></tr></tbody></table></div>
+<h3>Time codes</h3><p>The examples use 17:05:09.</p><div class="scroll"><table><thead><tr><th>Code</th><th>Shows</th><th>Example</th></tr></thead><tbody><tr><td><code>%t</code></td><td>The time, 12-hour or 24-hour as your watch is set</td><td class="face">17:05 or 05:05P</td></tr><tr><td><code>%H</code></td><td>Hour, 24-hour, with leading zero</td><td class="face">17</td></tr><tr><td><code>%G</code></td><td>Hour, 24-hour</td><td class="face">17</td></tr><tr><td><code>%h</code></td><td>Hour, 12-hour, with leading zero</td><td class="face">05</td></tr><tr><td><code>%g</code></td><td>Hour, 12-hour</td><td class="face">5</td></tr><tr><td><code>%i</code></td><td>Minutes</td><td class="face">05</td></tr><tr><td><code>%s</code></td><td>Seconds</td><td class="face">09</td></tr><tr><td><code>%A</code></td><td>AM or PM</td><td class="face">PM</td></tr><tr><td><code>%1A</code></td><td>A or P</td><td class="face">P</td></tr><tr><td><code>%%</code></td><td>A percent sign</td><td class="face">%</td></tr></tbody></table></div>
+<h3>Good to know</h3>
+<ul><li>Capitals matter in codes: <code>%m</code> is 03 and <code>%M</code> is MAR.</li><li>Other text you type, such as <code>Week</code> or a slash, stays as it is.</li><li>Everything is shown in capitals, and day and month names are in English.</li><li>Long dates shrink to fit. Very long ones are cut off at the end, so give them a row of their own.</li><li>On the always-on screen the face updates once a minute, so <code>%s</code> stands still.</li></ul>
+</div></section>
+<section id="text"><div class="wrap">
+<h2>Free text</h2>
+<ol><li>In <strong>Data fields</strong>, set any position to <strong>Free text</strong>.</li><li>Type up to 24 characters in <strong>Your free text</strong>, then save.</li></ol>
+<p>There is one free text, so every position set to Free text shows the same words. You can use letters A to Z, numbers and <code>! % &amp; ' ( ) + , - . / : ?</code>. Other characters are left out.</p>
+</div></section>
+<section id="zone"><div class="wrap">
+<h2>Second time zone</h2>
+<p>In <strong>Date and time</strong>, open <strong>Second time zone (city or UTC)</strong>. Cities change for daylight saving by themselves. If your city isn&#8217;t listed, choose a UTC offset at the end of the list and change it when your clocks change.</p>
+<p>The second time is always in 24-hour format. It is at the bottom of the face by default, and you can move it to any position in <strong>Data fields</strong>.</p>
+<details><summary>See all 57 cities</summary><ul class="cities"><li>Argentina &ndash; Buenos Aires</li><li>Australia &ndash; Adelaide</li><li>Australia &ndash; Brisbane</li><li>Australia &ndash; Perth</li><li>Australia &ndash; Sydney</li><li>Bangladesh &ndash; Dhaka</li><li>Brazil &ndash; Sao Paulo</li><li>Canada &ndash; Halifax</li><li>Canada &ndash; St John&#8217;s</li><li>Canada &ndash; Toronto</li><li>China &ndash; Beijing</li><li>Colombia &ndash; Bogota</li><li>Finland &ndash; Helsinki</li><li>France &ndash; Paris</li><li>Germany &ndash; Berlin</li><li>Greece &ndash; Athens</li><li>Hong Kong</li><li>India &ndash; Delhi</li><li>Indonesia &ndash; Jakarta</li><li>Iran &ndash; Tehran</li><li>Ireland &ndash; Dublin</li><li>Italy &ndash; Rome</li><li>Japan &ndash; Tokyo</li><li>Kenya &ndash; Nairobi</li><li>Malaysia &ndash; Kuala Lumpur</li><li>Mexico &ndash; Mexico City</li><li>Myanmar &ndash; Yangon</li><li>Nepal &ndash; Kathmandu</li><li>Netherlands &ndash; Amsterdam</li><li>New Zealand &ndash; Auckland</li><li>Nigeria &ndash; Lagos</li><li>Pakistan &ndash; Karachi</li><li>Peru &ndash; Lima</li><li>Philippines &ndash; Manila</li><li>Poland &ndash; Warsaw</li><li>Portugal &ndash; Lisbon</li><li>Russia &ndash; Moscow</li><li>Saudi Arabia &ndash; Riyadh</li><li>Singapore</li><li>South Africa &ndash; Johannesburg</li><li>South Korea &ndash; Seoul</li><li>Spain &ndash; Madrid</li><li>Sweden &ndash; Stockholm</li><li>Switzerland &ndash; Zurich</li><li>Taiwan &ndash; Taipei</li><li>Thailand &ndash; Bangkok</li><li>Turkey &ndash; Istanbul</li><li>UAE &ndash; Dubai</li><li>UK &ndash; London</li><li>USA &ndash; Anchorage</li><li>USA &ndash; Chicago</li><li>USA &ndash; Denver</li><li>USA &ndash; Honolulu</li><li>USA &ndash; Los Angeles</li><li>USA &ndash; New York</li><li>USA &ndash; Phoenix</li><li>Vietnam &ndash; Hanoi</li></ul></details>
+</div></section>
+<section id="ring"><div class="wrap">
+<h2>Outer ring</h2>
+<p><strong>Outer scale style</strong> changes the numbers around the edge.</p>
+<ul class="rings" id="rings"></ul>
+<p><strong>Ring line</strong> can be a full circle, fill up with progress, or be off. The <strong>arrow</strong> has its own switch.</p>
+<p><strong>Ring and arrow show</strong> chooses what they follow: step goal, battery, Body Battery, floors goal, weekly active minutes goal, stress, minutes of the hour, seconds, or time of day.</p>
+<h3>Combinations that work well</h3>
+<div class="scroll"><table><thead><tr><th>Scale</th><th>Ring and arrow show</th><th>What you see</th></tr></thead><tbody>
+<tr><td>00-90 (percent)</td><td>Step goal, battery or Body Battery</td><td>How far along you are, in percent</td></tr>
+<tr><td>00-55 (minutes)</td><td>Minutes of the hour or seconds</td><td>The hour or minute filling up</td></tr>
+<tr><td>00-22 (24 hours)</td><td>Time of day (24 hours)</td><td>How much of the day has passed</td></tr></tbody></table></div>
+</div></section>
+<section id="layout"><div class="wrap">
+<h2>Layout and data fields</h2>
+<p>Choose a preset first: <strong>Full Grid</strong> shows everything, <strong>Balanced</strong> shows less, and <strong>Minimal</strong> keeps the date, time and heart rate. Then set row 2, row 3 and the lower row to one or two fields. With one field, the left one is used.</p>
+<p>Each position can show battery, steps, distance, calories, heart rate, Body Battery, stress, floors, temperature, date, sunrise, sunset, notifications, second time zone, move status, free text or nothing.</p>
+</div></section>
+<section id="colours"><div class="wrap">
+<h2>Colours</h2>
+<p>You can set the accent, main time, data text, divider lines, ring line, arrow, outer numbers and outer ticks separately. Pick one of 12 colours, or choose <strong>Custom hex code</strong> and type a code such as <code>FF5A1F</code>.</p>
+<p><strong>Automatic</strong> makes the ring and arrow follow the accent colour, and the ticks a dimmer version of the outer numbers.</p>
+</div></section>
+<section id="help"><div class="wrap">
+<h2>Help</h2>
+<details><summary>Why does a field show two dashes?</summary><p>The watch has no value right now, or your model doesn&#8217;t offer that data. Temperature needs weather from your phone, and sunrise and sunset need a location on the watch.</p></details>
+<details><summary>My custom date doesn&#8217;t show</summary><p>Check that Date format is set to Custom codes. If the box is empty, the normal date is shown.</p></details>
+<details><summary>I can&#8217;t see a setting from this guide</summary><p>Update Life Grid in the Connect IQ app, then close its settings and open them again. Custom date codes and free text need version 1.2.0 or newer.</p></details>
+<details><summary>How do I turn off the dim always-on screen?</summary><p>The watch controls this. Look for the Always On option in the watch&#8217;s own display settings.</p></details>
+<details><summary>What does Life Grid do with my data?</summary><p>It reads data on your watch to draw the face. It doesn&#8217;t ask for your location and doesn&#8217;t send your data anywhere.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Life Grid is an independent watch face and is not made by or connected with Garmin. Garmin, Connect IQ and Body Battery are trademarks of Garmin Ltd. or its subsidiaries.</p><p>Headings use the Saira font, under the <a href="fonts/OFL.txt">SIL Open Font License</a>.</p></div></footer>
+<script>
+// The same rules as source/DateCodes.mc in the watch face.
+const DAYS=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+const MONTHS=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const two=n=>String(n).padStart(2,'0');
+const leap=y=>(y%4===0&&y%100!==0)||y%400===0;
+const clean=s=>[...s.toUpperCase()].filter(c=>" !%&'()+,-./0123456789:?ABCDEFGHIJKLMNOPQRSTUVWXYZ".includes(c)).join('');
+function formatDate(pattern,d,is24,first=1){
+  const wd=d.getDay(),day=d.getDate(),m=d.getMonth(),y=d.getFullYear(),h=d.getHours(),h12=h%12||12;
+  const z=Math.round((Date.UTC(y,m,day)-Date.UTC(y,0,1))/864e5)+1,len=leap(y)?366:365;
+  const iso=()=>{let t=z-(wd+6)%7+3;if(t<1)t+=leap(y-1)?366:365;else if(t>len)return 1;return Math.floor((t-1)/7)+1};
+  const cal=()=>{const s=z-(wd-first+7)%7;return s+6>len?1:Math.floor((s+12)/7)};
+  const half=h<12?'A':'P';
+  const codes={d:()=>two(day),j:()=>day,D:()=>DAYS[wd].slice(0,3),E:()=>DAYS[wd].slice(0,2),l:()=>DAYS[wd],w:()=>(wd-first+7)%7+1,
+    m:()=>two(m+1),n:()=>m+1,M:()=>MONTHS[m].slice(0,3),F:()=>MONTHS[m],y:()=>two(y%100),Y:()=>y,z:()=>z,W:iso,V:cal,C:()=>'',
+    H:()=>two(h),G:()=>h,h:()=>two(h12),g:()=>h12,i:()=>two(d.getMinutes()),s:()=>two(d.getSeconds()),a:()=>half+'M',A:()=>half+'M','1a':()=>half,'1A':()=>half,
+    t:()=>is24?two(h)+':'+two(d.getMinutes()):two(h12)+':'+two(d.getMinutes())+half,'%':()=>'%'};
+  const unknown=[];
+  const text=pattern.replace(/%(1[aA]|[^])|[^%]|%$/g,(all,code)=>{
+    if(code===undefined)return clean(all);
+    if(Object.hasOwn(codes,code))return codes[code]();
+    unknown.push(all);return clean(all)});
+  return {text,unknown};
+}
+const $=id=>document.getElementById(id);
+const when=()=>{const d=new Date($('when').value);return isNaN(d)?new Date(2026,2,9,17,5,9):d};
+function show(){
+  const r=formatDate($('fmt').value,when(),$('h24').checked);
+  $('out').textContent=r.text||formatDate('%D %j',when(),true).text;
+  $('note').textContent=!r.text?'Empty, so the normal date is shown.':r.unknown.length?r.unknown.join(' ')+' is not a code, so it is shown as text.':r.text.length>26?'This is long and may be cut off, even in a row of its own.':r.text.length>10?'This is long for half a row. It will use smaller text or may be cut off.':'';
+  document.querySelectorAll('.try').forEach(b=>b.querySelector('span').textContent=formatDate(b.querySelector('code').textContent,when(),$('h24').checked).text);
+}
+['fmt','when','h24'].forEach(i=>$(i).addEventListener('input',show));
+document.querySelectorAll('.try').forEach(b=>b.addEventListener('click',()=>{$('fmt').value=b.querySelector('code').textContent;show()}));
+show();
+// Small drawings of the five outer scale styles.
+const at=(deg,r)=>{const a=deg*Math.PI/180;return [(100+r*Math.sin(a)).toFixed(1),(100-r*Math.cos(a)).toFixed(1)]};
+[['00-90 (percent)',10,200,10],['00-55 (minutes)',12,180,5],['00-22 (24 hours)',12,192,2],['Ticks only',0,200,0],['None',0,0,0]].forEach(([name,nums,ticks,step])=>{
+  let s='',gap=nums?ticks/nums:0;
+  for(let i=0;i<ticks;i+=2){const f=gap?i%gap:9;if(gap&&(f<4||f>gap-4))continue;const a=at(i*360/ticks,90),b=at(i*360/ticks,97);s+=`M${a}L${b}`}
+  let t='';for(let i=0;i<nums;i++){const g=i*360/nums,p=at(g,93),turn=g>90&&g<270?g-180:g;t+=`<text x="${p[0]}" y="${p[1]}" transform="rotate(${turn} ${p})" text-anchor="middle" dominant-baseline="central" class="face" font-size="12" fill="#fff">${two(i*step)}</text>`}
+  $('rings').insertAdjacentHTML('beforeend',`<li><svg viewBox="-2 -2 204 204" aria-hidden="true"><circle cx="100" cy="100" r="101" fill="#000"/><path d="${s}" stroke="#aaa" stroke-width="1.2"/><circle cx="100" cy="100" r="84" fill="none" stroke="#ff5a1f" stroke-width="3"/>${t}</svg>${name}</li>`);
+});
+</script>
+</body>
+</html>
