@@ -8,13 +8,18 @@
 <meta property="og:title" content="Life Grid guide">
 <meta property="og:description" content="Custom date and time codes, free text, second time zone, outer ring and colours.">
 <meta property="og:image" content="images/preview.png">
-<meta name="theme-color" content="#0c0d0f">
+<meta name="theme-color" content="#ffffff">
+<script>
+// Light is the default. The visitor's choice is remembered in their browser.
+try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}
+</script>
 <link rel="icon" href="images/cover.png">
 <style>
 @font-face{font-family:"Saira SemiCondensed";src:url(fonts/SairaSemiCondensed-Bold.ttf);font-weight:700;font-display:swap}
-:root{--bg:#0c0d0f;--panel:#16181b;--line:#33373d;--text:#f2f3f5;--soft:#b3b9c1;--accent:#ff5a1f;--link:#ff8a5c}
+:root{color-scheme:light;--bg:#fff;--panel:#f3f4f6;--field:#fff;--line:#d5d9de;--text:#16181b;--soft:#535a63;--accent:#d9430d;--link:#b23608;--code:#a63206}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0d0f;--panel:#16181b;--field:#000;--line:#33373d;--text:#f2f3f5;--soft:#b3b9c1;--accent:#ff5a1f;--link:#ff8a5c;--code:#ffb294}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
 h1,h2,h3{font-family:"Saira SemiCondensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.15;text-wrap:balance}
@@ -25,7 +30,10 @@ p{max-width:42rem;margin:0 0 1rem}
 a{color:var(--link)}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:1.5rem;overflow-x:auto;white-space:nowrap}
+nav .wrap{display:flex;gap:1rem;align-items:center}
+nav .links{display:flex;gap:1.5rem;overflow-x:auto;white-space:nowrap;flex:1;min-width:0}
+#theme{flex:none;font:inherit;font-size:.95rem;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:.4rem;padding:.35rem .75rem;cursor:pointer}
+#theme:hover{border-color:var(--accent)}
 nav a{color:var(--soft);text-decoration:none;padding:.85rem 0;font-size:.975rem}
 nav a:hover{color:var(--text)}
 header .wrap{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;padding-top:3.5rem;padding-bottom:3.5rem}
@@ -33,7 +41,7 @@ header p{font-size:1.2rem;color:var(--soft)}
 header img{width:min(20rem,70vw);height:auto;border-radius:50%;display:block}
 section{border-top:1px solid var(--line);padding:3rem 0}
 .face{font-family:"Saira SemiCondensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.01em}
-code{font:600 .95em ui-monospace,Consolas,monospace;color:#ffb294}
+code{font:600 .95em ui-monospace,Consolas,monospace;color:var(--code)}
 .scroll{overflow-x:auto;margin:0 0 1rem}
 table{border-collapse:collapse;width:100%;max-width:48rem}
 th,td{text-align:left;padding:.55rem 1rem .55rem 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -42,8 +50,8 @@ td.face{white-space:nowrap}
 #tester{background:var(--panel);border:1px solid var(--line);border-radius:.75rem;padding:1.5rem;margin:1.5rem 0 2rem}
 .fields{display:grid;grid-template-columns:2fr 1fr;gap:1rem}
 label{display:block;font-size:.95rem;color:var(--soft);margin-bottom:.3rem}
-input[type=text],input[type=datetime-local]{width:100%;font:1.1rem ui-monospace,Consolas,monospace;color:var(--text);background:#000;border:1px solid #6b727c;border-radius:.4rem;padding:.65rem .75rem}
-#out{display:block;background:#000;border-radius:.4rem;margin:1rem 0 .5rem;padding:1.25rem 1rem;min-height:5.2rem;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.1;overflow-wrap:anywhere;text-align:center}
+input[type=text],input[type=datetime-local]{width:100%;font:1.1rem ui-monospace,Consolas,monospace;color:var(--text);background:var(--field);border:1px solid #6b727c;border-radius:.4rem;padding:.65rem .75rem}
+#out{display:block;background:#000;color:#fff;border-radius:.4rem;margin:1rem 0 .5rem;padding:1.25rem 1rem;min-height:5.2rem;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1.1;overflow-wrap:anywhere;text-align:center}
 .check{display:flex;gap:.5rem;align-items:center;margin:.9rem 0 0;color:var(--text)}
 .check input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
 #note{color:var(--soft);font-size:.95rem;margin:0;min-height:1.6em}
@@ -65,7 +73,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);padding:2rem 0 3rem;fo
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div class="wrap"><a href="#date">Date codes</a><a href="#text">Free text</a><a href="#zone">Time zones</a><a href="#ring">Outer ring</a><a href="#layout">Layout</a><a href="#colours">Colours</a><a href="#help">Help</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><div class="links"><a href="#date">Date codes</a><a href="#text">Free text</a><a href="#zone">Time zones</a><a href="#ring">Outer ring</a><a href="#layout">Layout</a><a href="#colours">Colours</a><a href="#help">Help</a></div><button type="button" id="theme">Dark theme</button></div></nav>
 <header><div class="wrap">
 <div><h1>Life Grid guide</h1><p>Set up the watch face your way: write your own date format, show your own words, follow a second city and change the outer ring.</p></div>
 <img src="images/face.png" width="390" height="390" alt="Life Grid watch face showing the time 11:58 with battery, temperature, steps, date, heart rate, sunrise and sunset around it">
@@ -160,6 +168,18 @@ function formatDate(pattern,d,is24,first=1){
   return {text,unknown};
 }
 const $=id=>document.getElementById(id);
+const root=document.documentElement;
+function setTheme(dark){
+  if(dark)root.dataset.theme='dark';else delete root.dataset.theme;
+  $('theme').textContent=dark?'Light theme':'Dark theme';
+  document.querySelector('meta[name=theme-color]').content=dark?'#0c0d0f':'#ffffff';
+}
+setTheme(root.dataset.theme==='dark');
+$('theme').addEventListener('click',()=>{
+  const dark=root.dataset.theme!=='dark';
+  setTheme(dark);
+  try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}
+});
 const when=()=>{const d=new Date($('when').value);return isNaN(d)?new Date(2026,2,9,17,5,9):d};
 function show(){
   const r=formatDate($('fmt').value,when(),$('h24').checked);
